@@ -1,0 +1,143 @@
+{
+  "description": "Test payloads for CPRV Project Management API endpoints",
+  "test_sequence": [
+    "1. Register User",
+    "2. Login (saves JWT token)",
+    "3. Create Client",
+    "4. Create Project",
+    "5. Create User (Developer)",
+    "6. Create Task",
+    "7. Allocate Resource",
+    "8. Create Task Comment",
+    "9. Get Client Dashboard"
+  ],
+  "endpoints": [
+    {
+      "name": "Register User",
+      "method": "POST",
+      "url": "http://localhost:8080/api/auth/register",
+      "body": {
+        "userId": "ADMIN001",
+        "name": "Admin User",
+        "email": "admin@cprv.com",
+        "password": "admin123",
+        "role": "ADMIN",
+        "department": "Management",
+        "phoneNumber": "+1234567890"
+      }
+    },
+    {
+      "name": "Login",
+      "method": "POST",
+      "url": "http://localhost:8080/api/auth/login",
+      "body": {
+        "email": "admin@cprv.com",
+        "password": "admin123"
+      },
+      "note": "Save the JWT token from response for subsequent requests"
+    },
+    {
+      "name": "Create Client",
+      "method": "POST",
+      "url": "http://localhost:8080/api/clients",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "clientId": "CLI001",
+        "name": "Acme Corporation",
+        "contactPerson": "Jane Smith",
+        "email": "jane@acme.com",
+        "phoneNumber": "+5551234567",
+        "address": "123 Business Ave, NY"
+      }
+    },
+    {
+      "name": "Create Project",
+      "method": "POST",
+      "url": "http://localhost:8080/api/projects",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "projectId": "PRJ001",
+        "name": "E-Commerce Platform",
+        "description": "Build a modern e-commerce platform",
+        "clientId": 1,
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31",
+        "budget": 500000.00
+      }
+    },
+    {
+      "name": "Create User (Developer)",
+      "method": "POST",
+      "url": "http://localhost:8080/api/users",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "userId": "DEV001",
+        "name": "John Developer",
+        "email": "john@cprv.com",
+        "password": "dev123",
+        "role": "DEVELOPER",
+        "department": "Engineering",
+        "phoneNumber": "+9876543210"
+      }
+    },
+    {
+      "name": "Create Task",
+      "method": "POST",
+      "url": "http://localhost:8080/api/tasks",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "taskId": "TSK001",
+        "title": "Design Database Schema",
+        "description": "Create the database schema for the e-commerce platform",
+        "projectId": 1,
+        "assignedTo": 2,
+        "priority": "HIGH",
+        "status": "IN_PROGRESS",
+        "dueDate": "2024-02-15"
+      }
+    },
+    {
+      "name": "Allocate Resource",
+      "method": "POST",
+      "url": "http://localhost:8080/api/resource-allocations",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "projectId": 1,
+        "userId": 2,
+        "allocationPercentage": 100,
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      }
+    },
+    {
+      "name": "Create Task Comment",
+      "method": "POST",
+      "url": "http://localhost:8080/api/task-comments",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      },
+      "body": {
+        "taskId": 1,
+        "comment": "Started working on the task. Will complete by end of week."
+      }
+    },
+    {
+      "name": "Get Client Dashboard",
+      "method": "GET",
+      "url": "http://localhost:8080/api/client-dashboard/1",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+      }
+    }
+  ]
+}
